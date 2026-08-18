@@ -1,0 +1,125 @@
+html * {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+.container-navbar {
+    background-color: black;
+    width: 100%;
+}
+
+.ul-navbar {
+    height: 7vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.li-navbar {
+    padding: 10px;
+    list-style: none;
+}
+
+.li-navbar:hover {
+    background-color: rgb(55, 55, 55);
+    border-radius: 3px;
+    transition: .2s;
+    -webkit-transition: .2s;
+    -moz-transition: .2s;
+    -ms-transition: .2s;
+    -o-transition: .2s;
+    -webkit-border-radius: 3px;
+    -moz-border-radius: 3px;
+    -ms-border-radius: 3px;
+    -o-border-radius: 3px;
+}
+
+.a-navbar {
+    color: white;
+    text-decoration: none;
+}
+
+.container-content {
+    height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.content-background {
+    border-radius: 30px;
+    box-shadow: rgb(38, 57, 77) 0px 10px 30px -8px;
+    width: 320px;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.a-content {
+    height: 190px;
+    text-decoration: none;
+    color: black;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.img-content {
+    width: 200px;
+    padding: 10px;
+}
+
+.img-content:hover {
+    background-color: gainsboro;
+    border-radius: 10px;
+    transition: .3s;
+}
+
+.p-content {
+    margin-top: 30px;
+    padding: 10px;
+}
+
+.p-content:hover {
+    background-color: gainsboro;
+    border-radius: 10px;
+    transition: .3s;
+}
+
+.container-js {
+    margin-top: 50px;
+    padding-top: 20px;
+    width: 300px;
+    height: 80px;
+    background-color: red;
+    border-radius: 10px;
+}
+
+#namaku {
+    text-align: center;
+}
+
+#usiaku {
+    text-align: center;
+}
+
+#generasi {
+    color: skyblue;
+    text-align: center;
+}
+
+.container-footer {
+    background-color: black;
+    height: 8vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.p-footer {
+    padding: 10px;
+    color: white;
+}

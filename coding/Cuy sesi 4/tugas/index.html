@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link href="https://unpkg.com/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+	<title>Tugas sesi 4</title>
+</head>
+
+<body>
+	<nav class="bg-purple-700 fixed w-full z-20 top-0 start-0 border-b border-default">
+		<div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+			<span class="self-center text-xl text-heading font-semibold whitespace-nowrap">Lampu</span>
+
+			<button id="dropdownToggleButton" data-dropdown-toggle="dropdownToggle"
+				class="inline-flex items-center justify-center text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none"
+				type="button">
+				Kontrol Semua
+				<svg class="w-4 h-4 ms-1.5 -me-0.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
+					height="24" fill="none" viewBox="0 0 24 24">
+					<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+						d="m19 9-7 7-7-7" />
+				</svg>
+			</button>
+
+			<!-- kontrol semua -->
+			<div id="dropdownToggle"
+				class="z-10 hidden bg-purple-700 border border-default-medium rounded-base shadow-lg w-72">
+				<ul class="p-2 space-y-1 text-sm text-body font-medium" aria-labelledby="dropdownToggleButton">
+					<!-- ruangan keluarga -->
+					<li>
+						<div
+							class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
+							<label class="inline-flex items-center cursor-pointer">
+								<input type="checkbox" value="" class="sr-only peer" id="all_keluarga" onchange="kontrol_all_keluarga()">
+								<div
+									class="relative w-9 h-5 bg-neutral-quaternary rounded-full peer dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-orange-300 dark:peer-focus:ring-orange-800 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-orange-500 dark:peer-checked:bg-orange-500">
+								</div>
+							</label>
+							<span class="select-none ms-3 text-sm font-medium text-heading text-white">Ruangan Keluarga</span>
+						</div>
+					</li>
+
+					<!-- ruangan makan -->
+					<li>
+						<div
+							class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
+							<label class="inline-flex items-center cursor-pointer">
+								<input type="checkbox" value="" class="sr-only peer" id="all_makan" onchange="kontrol_all_makan()">
+								<div
+									class="relative w-9 h-5 bg-neutral-quaternary rounded-full peer dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-orange-300 dark:peer-focus:ring-orange-800 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-orange-500 dark:peer-checked:bg-orange-500">
+								</div>
+							</label>
+							<span class="select-none ms-3 text-sm font-medium text-heading text-white">Ruangan Makan</span>
+						</div>
+					</li>
+
+					<!-- ruangan tidur -->
+					<li>
+						<div
+							class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
+							<label class="inline-flex items-center cursor-pointer">
+								<input type="checkbox" value="" class="sr-only peer" id="all_tidur" onchange="kontrol_all_tidur()">
+								<div
+									class="relative w-9 h-5 bg-neutral-quaternary rounded-full peer dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-orange-300 dark:peer-focus:ring-orange-800 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-orange-500 dark:peer-checked:bg-orange-500">
+								</div>
+							</label>
+							<span class="select-none ms-3 text-sm font-medium text-heading text-white">Ruangan Tidur</span>
+						</div>
+					</li>
+
+					<!-- ruangan tamu -->
+					<li>
+						<div
+							class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
+							<label class="inline-flex items-center cursor-pointer">
+								<input type="checkbox" value="" class="sr-only peer" id="all_tamu" onchange="kontrol_all_tamu()">
+								<div
+									class="relative w-9 h-5 bg-neutral-quaternary rounded-full peer dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-orange-300 dark:peer-focus:ring-orange-800 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-orange-500 dark:peer-checked:bg-orange-500">
+								</div>
+							</label>
+							<span class="select-none ms-3 text-sm font-medium text-heading text-white">Ruangan Tamu</span>
+						</div>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</nav>
+
+
+	<div class="flex flex-col items-center gap-10 bg-gray-800 py-20">
+		<!-- RUANGAN KELUARGA -->
+		<div class="flex flex-col items-center gap-5">
+			<span class="select-none text-sm font-medium text-white">Ruangan Keluarga</span>
+			<div class="flex flex-row gap-2">
+				<div class="flex flex-col">
+					<img src="asset/images/off.gif" id="lamp_klrg1">
+					<div class="relative flex flex-col h-16 justify-center items-center gap-2">
+						<label class="inline-flex items-center cursor-pointer">
+							<input type="checkbox" value="" class="sr-only peer" id="tgl_klrg1" onchange="kontrol()">
+							<div
+								class="relative w-9 h-5 bg-neutral-quaternary rounded-full peer dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-orange-300 dark:peer-focus:ring-orange-800 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-orange-500 dark:peer-checked:bg-orange-500">
+							</div>
+						</label>
+					</div>
+				</div>
+
+				<div class="flex flex-col">
+					<img src="asset/images/off.gif" id="lamp_klrg2">
+					<div class="relative flex flex-col h-16 justify-center items-center gap-2">
+						<label class="inline-flex items-center cursor-pointer">
+							<input type="checkbox" value="" class="sr-only peer" id="tgl_klrg2" onchange="kontrol()">
+							<div
+								class="relative w-9 h-5 bg-neutral-quaternary rounded-full peer dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-orange-300 dark:peer-focus:ring-orange-800 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-orange-500 dark:peer-checked:bg-orange-500">
+							</div>
+						</label>
+					</div>
+				</div>
+
+				<div class="flex flex-col">
+					<img src="asset/images/off.gif" id="lamp_klrg3">
+					<div class="relative flex flex-col h-16 justify-center items-center gap-2">
+						<label class="inline-flex items-center cursor-pointer">
+							<input type="checkbox" value="" class="sr-only peer" id="tgl_klrg3" onchange="kontrol()">
+							<div
+								class="relative w-9 h-5 bg-neutral-quaternary rounded-full peer dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-orange-300 dark:peer-focus:ring-orange-800 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-orange-500 dark:peer-checked:bg-orange-500">
+							</div>
+						</label>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- RUANGAN MAKAN -->
+		<div class="flex flex-col items-center gap-5">
+			<span class="select-none text-sm font-medium text-white">Ruangan Makan</span>
+			<div class="flex flex-row gap-2">
+				<div class="flex flex-col">
+					<img src="asset/images/off.gif" id="lamp_makan1">
+					<div class="relative flex flex-col h-16 justify-center items-center gap-2">
+						<label class="inline-flex items-center cursor-pointer">
+							<input type="checkbox" value="" class="sr-only peer" id="tgl_makan1" onchange="kontrol()">
+							<div
+								class="relative w-9 h-5 bg-neutral-quaternary rounded-full peer dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-orange-300 dark:peer-focus:ring-orange-800 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-orange-500 dark:peer-checked:bg-orange-500">
+							</div>
+						</label>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- RUANGAN TIDUR -->
+		<div class="flex flex-col items-center gap-5">
+			<span class="select-none text-sm font-medium text-white">Ruangan Tidur</span>
+			<div class="flex flex-row gap-2">
+				<div class="flex flex-col">
+					<img src="asset/images/off.gif" id="lamp_tidur1">
+					<div class="relative flex flex-col h-16 justify-center items-center gap-2">
+						<label class="inline-flex items-center cursor-pointer">
+							<input type="checkbox" value="" class="sr-only peer" id="tgl_tidur1" onchange="kontrol()">
+							<div
+								class="relative w-9 h-5 bg-neutral-quaternary rounded-full peer dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-orange-300 dark:peer-focus:ring-orange-800 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-orange-500 dark:peer-checked:bg-orange-500">
+							</div>
+						</label>
+					</div>
+				</div>
+
+				<div class="flex flex-col">
+					<img src="asset/images/off.gif" id="lamp_tidur2">
+					<div class="relative flex flex-col h-16 justify-center items-center gap-2">
+						<label class="inline-flex items-center cursor-pointer">
+							<input type="checkbox" value="" class="sr-only peer" id="tgl_tidur2" onchange="kontrol()">
+							<div
+								class="relative w-9 h-5 bg-neutral-quaternary rounded-full peer dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-orange-300 dark:peer-focus:ring-orange-800 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-orange-500 dark:peer-checked:bg-orange-500">
+							</div>
+						</label>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- RUANGAN TAMU -->
+		<div class="flex flex-col items-center gap-5">
+			<span class="select-none text-sm font-medium text-white">Ruangan Tamu</span>
+			<div class="flex flex-row gap-2">
+				<div class="flex flex-col">
+					<img src="asset/images/off.gif" id="lamp_tamu1">
+					<div class="relative flex flex-col h-16 justify-center items-center gap-2">
+						<label class="inline-flex items-center cursor-pointer">
+							<input type="checkbox" value="" class="sr-only peer" id="tgl_tamu1" onchange="kontrol()">
+							<div
+								class="relative w-9 h-5 bg-neutral-quaternary rounded-full peer dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-orange-300 dark:peer-focus:ring-orange-800 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-orange-500 dark:peer-checked:bg-orange-500">
+							</div>
+						</label>
+					</div>
+				</div>
+
+				<div class="flex flex-col">
+					<img src="asset/images/off.gif" id="lamp_tamu2">
+					<div class="relative flex flex-col h-16 justify-center items-center gap-2">
+						<label class="inline-flex items-center cursor-pointer">
+							<input type="checkbox" value="" class="sr-only peer" id="tgl_tamu2" onchange="kontrol()">
+							<div
+								class="relative w-9 h-5 bg-neutral-quaternary rounded-full peer dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-orange-300 dark:peer-focus:ring-orange-800 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-orange-500 dark:peer-checked:bg-orange-500">
+							</div>
+						</label>
+					</div>
+				</div>
+
+				<div class="flex flex-col">
+					<img src="asset/images/off.gif" id="lamp_tamu3">
+					<div class="relative flex flex-col h-16 justify-center items-center gap-2">
+						<label class="inline-flex items-center cursor-pointer">
+							<input type="checkbox" value="" class="sr-only peer" id="tgl_tamu3" onchange="kontrol()">
+							<div
+								class="relative w-9 h-5 bg-neutral-quaternary rounded-full peer dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-orange-300 dark:peer-focus:ring-orange-800 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-orange-500 dark:peer-checked:bg-orange-500">
+							</div>
+						</label>
+					</div>
+				</div>
+
+				<div class="flex flex-col">
+					<img src="asset/images/off.gif" id="lamp_tamu4">
+					<div class="relative flex flex-col h-16 justify-center items-center gap-2">
+						<label class="inline-flex items-center cursor-pointer">
+							<input type="checkbox" value="" class="sr-only peer" id="tgl_tamu4" onchange="kontrol()">
+							<div
+								class="relative w-9 h-5 bg-neutral-quaternary rounded-full peer dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-orange-300 dark:peer-focus:ring-orange-800 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-orange-500 dark:peer-checked:bg-orange-500">
+							</div>
+						</label>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<script src="script.js" type="application/javascript"></script>
+	<script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+</body>
+
+</html>

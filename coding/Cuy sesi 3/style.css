@@ -1,0 +1,13 @@
+.tanpa-bootstrap {
+    border: none;
+    padding: 20px;
+    font-weight: 800;
+    font-size: 20px;
+    background-color: red;
+    cursor: pointer;
+}
+
+.tanpa-bootstrap:hover {
+    background-color: skyblue;
+    transition: all .3s;
+}
